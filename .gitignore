@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# Python / Simulator
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+
+# Local exports / scratch data
+data/
+*.csv
+*.parquet
+*.json
+!fabric/**/*.json
+
+# IDEs
+.vscode/
+.idea/
