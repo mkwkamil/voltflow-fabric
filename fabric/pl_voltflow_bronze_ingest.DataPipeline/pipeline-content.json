@@ -1,0 +1,143 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "dffeaad1-c34f-ba24-40f9-0df2b02e0aaa",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Run_Init_Watermark",
+        "dependsOn": []
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "432746d4-b10b-aded-4b96-a3fa333b40f3",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "p_mode": {
+              "value": "@pipeline().parameters.p_mode",
+              "type": "string"
+            },
+            "p_backfill_days": {
+              "value": "@pipeline().parameters.p_backfill_days",
+              "type": "int"
+            },
+            "p_batch_id": {
+              "value": "@pipeline().RunId",
+              "type": "string"
+            }
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Ingest_PSE",
+        "dependsOn": [
+          {
+            "activity": "Run_Init_Watermark",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "6096e146-9d80-b4f7-43da-c11444f4c996",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "p_mode": {
+              "value": "@pipeline().parameters.p_mode",
+              "type": "string"
+            },
+            "p_backfill_days": {
+              "value": "@pipeline().parameters.p_backfill_days",
+              "type": "int"
+            },
+            "p_batch_id": {
+              "value": "@pipeline().RunId",
+              "type": "string"
+            }
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Ingest_OpenMeteo",
+        "dependsOn": [
+          {
+            "activity": "Run_Init_Watermark",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "ac2aec43-259c-b144-4f22-e09f72b05145",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "p_mode": {
+              "value": "@pipeline().parameters.p_mode\n",
+              "type": "string"
+            },
+            "p_backfill_days": {
+              "value": "@pipeline().parameters.p_backfill_days\n",
+              "type": "int"
+            },
+            "p_batch_id": {
+              "value": "@pipeline().RunId\n",
+              "type": "string"
+            }
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Ingest_NBP",
+        "dependsOn": [
+          {
+            "activity": "Run_Init_Watermark",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "p_mode": {
+        "type": "string",
+        "defaultValue": "incremental"
+      },
+      "p_backfill_days": {
+        "type": "int",
+        "defaultValue": 180
+      }
+    }
+  }
+}

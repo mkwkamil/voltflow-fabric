@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_01_ingest_pse"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "432746d4-b10b-aded-4b96-a3fa333b40f3"
+  }
+}
