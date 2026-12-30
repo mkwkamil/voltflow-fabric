@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_voltflow_daily_master"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c3d01ff5-8452-af8a-4fe7-0c16a19de686"
+  }
+}
