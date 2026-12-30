@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "lh_voltflow_silver"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "179555a4-d30f-8e9d-4249-32dea1fcc34f"
+  }
+}
