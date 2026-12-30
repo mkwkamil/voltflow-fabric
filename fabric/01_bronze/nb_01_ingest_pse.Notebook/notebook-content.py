@@ -57,7 +57,6 @@ def get_start_date(source_name: str) -> date:
     )
     if row and row["last_loaded_date"]:
         last_dt = date.fromisoformat(row["last_loaded_date"])
-        # Bufor zakładkowy (overlap) chroni przed przegapieniem rewizji
         return last_dt - timedelta(days=int(p_lookback_days))
     return TODAY - timedelta(days=7)
 
